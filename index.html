@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZAINAB AIRWAYS — Journey Beyond</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --maroon:#5c0632; --deep:#3a0020; --gold:#c8a96e;
+      --gold-light:#e8d4a8; --cream:#f5efe6; --smoke:#1a0010;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--smoke);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+    body::before{
+      content:'';position:fixed;inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events:none;z-index:9000;
+    }
+
+    /* ── CURSOR ── */
+    .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+    .ring{width:34px;height:34px;border:1px solid rgba(200,169,110,.55);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+
+    /* ══ NAVBAR ══ */
+    .navbar-royal{
+      background:rgba(18,0,12,.93);backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(200,169,110,.14);
+      padding:1rem 0;position:fixed;top:0;width:100%;z-index:2000;transition:background .4s
+    }
+    .brand{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--gold)!important;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+    .navbar-royal .nav-link{color:rgba(245,239,230,.65)!important;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;padding:.4rem 1rem!important;transition:color .3s;position:relative}
+    .navbar-royal .nav-link::after{content:'';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%) scaleX(0);width:60%;height:1px;background:var(--gold);transition:transform .3s}
+    .navbar-royal .nav-link:hover{color:var(--gold)!important}
+    .navbar-royal .nav-link:hover::after{transform:translateX(-50%) scaleX(1)}
+    .btn-book{background:linear-gradient(135deg,var(--maroon),var(--deep));color:var(--gold)!important;border:1px solid var(--gold)!important;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;padding:.5rem 1.3rem!important;transition:all .3s;text-decoration:none;border-radius:0}
+    .btn-book:hover{background:var(--gold);color:var(--deep)!important}
+
+    /* ══ HERO ══ */
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+    .hero-bg{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(92,6,50,.6) 0%,transparent 60%),
+                radial-gradient(ellipse 60% 80% at 20% 30%,rgba(200,169,110,.07) 0%,transparent 50%),
+                linear-gradient(160deg,#0d000a 0%,#2a0018 40%,#1a000e 70%,#080004 100%);
+      animation:hue 14s ease-in-out infinite alternate
+    }
+    @keyframes hue{0%{filter:hue-rotate(0deg) brightness(1)}100%{filter:hue-rotate(6deg) brightness(1.06)}}
+    .orb{position:absolute;right:-8vw;top:50%;transform:translateY(-50%);width:min(62vw,680px);height:min(62vw,680px);border-radius:50%;border:1px solid rgba(200,169,110,.11);box-shadow:0 0 0 45px rgba(200,169,110,.035),0 0 0 90px rgba(200,169,110,.02);animation:spin 32s linear infinite}
+    @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+    .orb::before,.orb::after{content:'';position:absolute;inset:12%;border-radius:50%;border:1px solid rgba(200,169,110,.09)}
+    .orb::after{inset:28%;border-color:rgba(200,169,110,.14)}
+
+    .eyebrow{font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;animation:up .8s .2s both}
+    .eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+    .hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(3.4rem,9vw,7.8rem);font-weight:300;line-height:.94;color:var(--cream);animation:up .9s .35s both}
+    .hero-h em{font-style:italic;color:var(--gold)}
+    .rule{width:54px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.8rem 0;animation:widen 1.2s .6s both}
+    @keyframes widen{from{width:0;opacity:0}to{width:54px;opacity:1}}
+    .hero-p{font-size:.86rem;color:rgba(245,239,230,.55);max-width:350px;line-height:1.85;animation:up .9s .5s both}
+    @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ══ BOOKING PANEL ══ */
+    .booking-panel{
+      background:rgba(20,0,14,.88);backdrop-filter:blur(26px);
+      border:1px solid rgba(200,169,110,.22);padding:2.2rem;margin-top:3rem;
+      position:relative;overflow:hidden;animation:up .9s .65s both
+    }
+    .booking-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .trip-tabs{display:flex;margin-bottom:1.8rem}
+    .ttab{background:none;border:none;border-bottom:1px solid rgba(200,169,110,.2);color:rgba(245,239,230,.4);font-family:'Jost';font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;padding:.55rem 1.3rem;cursor:pointer;transition:all .3s}
+    .ttab.on{color:var(--gold);border-bottom:1px solid var(--gold)}
+    .ttab:hover{color:var(--gold-light)}
+    .flabel{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem;display:block}
+    .finput{
+      background:rgba(255,255,255,.04);border:none;border-bottom:1px solid rgba(200,169,110,.28);
+      border-radius:0;color:var(--cream)!important;font-family:'Cormorant Garamond',serif;
+      font-size:1.1rem;padding:.55rem 0;width:100%;outline:none;transition:border-color .3s
+    }
+    .finput::placeholder{color:rgba(245,239,230,.28);font-style:italic}
+    .finput:focus{border-bottom-color:var(--gold)}
+    .finput option{background:#1a000e}
+    .btn-search{
+      background:linear-gradient(135deg,var(--maroon),#7a0844,var(--maroon));
+      color:var(--gold);border:1px solid rgba(200,169,110,.45);border-radius:0;
+      font-family:'Jost';font-size:.68rem;letter-spacing:.38em;text-transform:uppercase;
+      padding:.95rem 2rem;width:100%;cursor:pointer;position:relative;overflow:hidden;transition:all .4s
+    }
+    .btn-search::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),#a07840);opacity:0;transition:opacity .4s}
+    .btn-search:hover::before{opacity:1}
+    .btn-search:hover{color:var(--deep)}
+    .btn-search span{position:relative;z-index:1}
+
+    /* ══ SEARCH RESULTS ══ */
+    #results{display:none;background:rgba(8,0,6,.96);border:1px solid rgba(200,169,110,.22);margin-top:1.2rem;padding:1.8rem;position:relative;overflow:hidden}
+    #results::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    #results.show{display:block;animation:up .45s both}
+    .res-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;padding-bottom:.9rem;border-bottom:1px solid rgba(200,169,110,.12)}
+    .res-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--cream)}
+    .res-count{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+    .fcard{
+      background:rgba(255,255,255,.025);border:1px solid rgba(200,169,110,.1);
+      padding:1.1rem 1.3rem;margin-bottom:.7rem;cursor:pointer;transition:all .3s;
+      position:relative;overflow:hidden
+    }
+    .fcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .3s;transform-origin:top}
+    .fcard:hover{background:rgba(200,169,110,.06);border-color:rgba(200,169,110,.28)}
+    .fcard:hover::before{transform:scaleY(1)}
+    .f-airline{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+    .f-route{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--cream);display:flex;align-items:center;gap:.8rem}
+    .f-arrow{color:var(--gold);font-size:.85rem}
+    .f-detail{font-size:.68rem;letter-spacing:.08em;color:rgba(245,239,230,.4);margin-top:.3rem}
+    .f-price{font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--gold);text-align:right}
+    .f-price small{display:block;font-size:.52rem;font-family:'Jost';letter-spacing:.2em;text-transform:uppercase;color:rgba(200,169,110,.48)}
+    .btn-pick{background:var(--maroon);color:var(--gold);border:1px solid rgba(200,169,110,.3);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;padding:.4rem .9rem;cursor:pointer;transition:all .3s;white-space:nowrap;font-family:'Jost'}
+    .btn-pick:hover{background:var(--gold);color:var(--deep)}
+    .fbadge{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;padding:.22rem .55rem;font-family:'Jost'}
+    .b-best{background:rgba(200,169,110,.12);color:var(--gold);border:1px solid rgba(200,169,110,.28)}
+    .b-cheap{background:rgba(6,150,80,.1);color:#4ccea0;border:1px solid rgba(6,150,80,.28)}
+    .b-fast{background:rgba(80,120,200,.1);color:#88aaee;border:1px solid rgba(80,120,200,.28)}
+
+    /* ══ SECTION COMMON ══ */
+    section{padding:7.5rem 0}
+    .sec-eye{font-size:.63rem;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}
+    .sec-eye::before{content:'◆';font-size:.42rem}
+    .sec-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,5vw,3.8rem);font-weight:300;line-height:1.1;color:var(--cream)}
+    .sec-h em{font-style:italic;color:var(--gold)}
+    .g-rule{width:40px;height:1px;background:var(--gold);margin:1.8rem 0}
+
+    /* ══ MARQUEE ══ */
+    .mq{background:rgba(200,169,110,.04);border-top:1px solid rgba(200,169,110,.11);border-bottom:1px solid rgba(200,169,110,.11);padding:1.3rem 0;overflow:hidden}
+    .mq-track{display:flex;gap:3rem;white-space:nowrap;animation:mq 24s linear infinite}
+    @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .mq-item{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1.1rem;flex-shrink:0}
+    .mq-item::before{content:'◆';font-size:.38rem;color:rgba(200,169,110,.38)}
+
+    /* ══ DESTINATIONS ══ */
+    .dest-bg{background:linear-gradient(180deg,var(--smoke) 0%,#10000a 50%,var(--smoke) 100%)}
+    .scroll-wrap{overflow-x:auto;overflow-y:visible;padding-bottom:1.5rem;scrollbar-width:none;cursor:grab}
+    .scroll-wrap:active{cursor:grabbing}
+    .scroll-wrap::-webkit-scrollbar{display:none}
+    .dest-track{display:flex;gap:1.1rem;width:max-content;padding:1rem 0}
+
+    /* ── DESTINATION CARD ── */
+    .dcard{
+      position:relative;width:270px;height:370px;overflow:hidden;
+      cursor:pointer;flex-shrink:0;border:1px solid rgba(200,169,110,.08);
+      transition:transform .4s cubic-bezier(.25,.8,.25,1),border-color .4s,box-shadow .4s
+    }
+    .dcard:hover{
+      transform:translateY(-12px) scale(1.02);z-index:5;
+      border-color:rgba(200,169,110,.4);
+      box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(200,169,110,.15)
+    }
+
+    /* real photo */
+    .dcard img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .7s cubic-bezier(.25,.8,.25,1);
+      display:block
+    }
+    .dcard:hover img{transform:scale(1.1)}
+
+    /* gradient overlay always on */
+    .dcard-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(0deg,rgba(5,0,3,.95) 0%,rgba(5,0,3,.5) 45%,rgba(5,0,3,.1) 75%,transparent 100%);
+      transition:background .4s
+    }
+    .dcard:hover .dcard-overlay{background:linear-gradient(0deg,rgba(5,0,3,.98) 0%,rgba(5,0,3,.6) 55%,rgba(5,0,3,.2) 80%,transparent 100%)}
+
+    /* "Explore" pill that appears on hover */
+    .dcard-pill{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);
+      background:rgba(200,169,110,.92);color:var(--deep);
+      font-family:'Jost';font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
+      padding:.55rem 1.3rem;opacity:0;transition:all .35s;white-space:nowrap;pointer-events:none;
+      border:1px solid rgba(255,255,255,.2)
+    }
+    .dcard:hover .dcard-pill{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+    .dcard-info{position:absolute;bottom:0;left:0;right:0;padding:1.8rem 1.4rem 1.3rem}
+    .dcard-city{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:300;color:var(--cream);line-height:1}
+    .dcard-country{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.28rem}
+    .dcard-price{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold-light);margin-top:.7rem}
+    .dcard-price span{font-size:.58rem;font-family:'Jost';letter-spacing:.14em}
+
+    /* ══ DESTINATION MODAL ══ */
+    .modal-overlay{
+      position:fixed;inset:0;background:rgba(4,0,3,.94);
+      z-index:8000;display:none;align-items:center;justify-content:center;
+      backdrop-filter:blur(14px);padding:1rem
+    }
+    .modal-overlay.open{display:flex;animation:fi .3s both}
+    @keyframes fi{from{opacity:0}to{opacity:1}}
+    .dest-modal{
+      background:#0e0007;border:1px solid rgba(200,169,110,.25);
+      width:min(860px,96vw);max-height:92vh;overflow-y:auto;
+      position:relative;animation:su .4s both;border-radius:1px
+    }
+    @keyframes su{from{transform:translateY(36px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .dest-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+    .modal-hero{height:280px;position:relative;overflow:hidden}
+    .modal-hero img{width:100%;height:100%;object-fit:cover;transition:transform 8s linear}
+    .modal-overlay.open .modal-hero img{transform:scale(1.06)}
+    .modal-hero-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,0,5,.96),rgba(8,0,5,.3) 60%,transparent)}
+    .modal-hero-text{position:absolute;bottom:0;left:0;right:0;padding:2rem}
+    .modal-city{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--cream);line-height:1}
+    .modal-country{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-top:.3rem}
+    .modal-close{
+      position:absolute;top:1rem;right:1rem;background:rgba(10,0,7,.7);
+      border:1px solid rgba(200,169,110,.3);color:var(--gold);width:38px;height:38px;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;
+      font-size:1.1rem;transition:all .3s;z-index:10;backdrop-filter:blur(10px)
+    }
+    .modal-close:hover{background:var(--gold);color:var(--deep)}
+    .modal-body{padding:2rem}
+    .modal-desc{font-size:.82rem;color:rgba(245,239,230,.5);line-height:1.9;letter-spacing:.04em;margin-bottom:1.8rem}
+    .modal-sub{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--cream);margin-bottom:1rem}
+    .fopt{
+      background:rgba(255,255,255,.03);border:1px solid rgba(200,169,110,.1);
+      padding:.9rem 1.1rem;margin-bottom:.5rem;cursor:pointer;transition:all .3s;
+      display:flex;justify-content:space-between;align-items:center
+    }
+    .fopt:hover{background:rgba(200,169,110,.08);border-color:rgba(200,169,110,.3)}
+    .fopt-label{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream)}
+    .fopt-detail{font-size:.63rem;letter-spacing:.1em;color:rgba(245,239,230,.38);margin-top:.18rem}
+    .fopt-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gold);text-align:right}
+    .fopt-price small{font-size:.52rem;font-family:'Jost';letter-spacing:.15em;display:block;color:rgba(200,169,110,.48)}
+    .btn-book-now{
+      display:block;width:100%;background:linear-gradient(135deg,var(--maroon),#7a0844);
+      color:var(--gold);border:1px solid rgba(200,169,110,.38);padding:.95rem;
+      font-family:'Jost';font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;
+      cursor:pointer;transition:all .3s;margin-top:1.4rem;text-align:center
+    }
+    .btn-book-now:hover{background:var(--gold);color:var(--deep)}
+    .modal-facts{display:flex;gap:1.5rem;margin-bottom:1.8rem;flex-wrap:wrap}
+    .fact{text-align:center;flex:1;min-width:100px;background:rgba(200,169,110,.05);border:1px solid rgba(200,169,110,.1);padding:.8rem .5rem}
+    .fact-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold)}
+    .fact-lbl{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,239,230,.35);margin-top:.2rem}
+
+    /* ══ STATS ══ */
+    .stats-sec{background:linear-gradient(135deg,var(--deep) 0%,var(--maroon) 50%,var(--deep) 100%);padding:5rem 0}
+    .stat-item{text-align:center;padding:2rem;position:relative}
+    .stat-item::after{content:'';position:absolute;right:0;top:20%;width:1px;height:60%;background:rgba(200,169,110,.18)}
+    .stat-item:last-child::after{display:none}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,5rem);font-weight:300;color:var(--gold);line-height:1;display:block}
+    .stat-suf{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-light)}
+    .stat-lbl{font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(245,239,230,.45);margin-top:.7rem}
+
+    /* ══ CABINS ══ */
+    .cabins-sec{background:#0d000a;position:relative;overflow:hidden}
+    .cabins-sec::before{content:'';position:absolute;top:-40%;right:-20%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(ellipse,rgba(92,6,50,.15) 0%,transparent 65%);pointer-events:none}
+    .cabin-card{position:relative;overflow:hidden;border:1px solid rgba(200,169,110,.1);transition:border-color .4s,transform .4s;cursor:pointer;height:500px}
+    .cabin-card:hover{border-color:rgba(200,169,110,.42);transform:translateY(-6px)}
+    .cabin-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s;opacity:.55}
+    .cabin-card:hover img{transform:scale(1.06)}
+    .cabin-tint{position:absolute;inset:0;background:linear-gradient(145deg,rgba(5,0,3,.7),rgba(5,0,3,.3));transition:opacity .4s}
+    .cabin-geo{position:absolute;top:1.4rem;right:1.4rem;width:72px;height:72px;border:1px solid rgba(200,169,110,.22);transform:rotate(45deg);transition:transform .6s}
+    .cabin-geo::before{content:'';position:absolute;inset:10px;border:1px solid rgba(200,169,110,.13)}
+    .cabin-card:hover .cabin-geo{transform:rotate(90deg)}
+    .cabin-content{position:absolute;bottom:0;left:0;right:0;padding:2.2rem 1.8rem;background:linear-gradient(0deg,rgba(5,0,3,.99) 0%,rgba(5,0,3,.65) 55%,transparent 100%)}
+    .cabin-lbl{font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+    .cabin-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--cream);line-height:1;margin-bottom:.9rem}
+    .cabin-ul{list-style:none;padding:0}
+    .cabin-ul li{font-size:.7rem;letter-spacing:.09em;color:rgba(245,239,230,.5);padding:.25rem 0;border-top:1px solid rgba(200,169,110,.07);display:flex;align-items:center;gap:.55rem}
+    .cabin-ul li::before{content:'—';color:var(--gold);font-size:.52rem}
+    .cabin-ul li:first-child{border-top:none}
+    .btn-cabin{display:inline-flex;align-items:center;gap:.55rem;background:none;border:1px solid rgba(200,169,110,.32);color:var(--gold);font-family:'Jost';font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;padding:.6rem 1.3rem;margin-top:1.3rem;cursor:pointer;transition:all .3s;text-decoration:none}
+    .btn-cabin:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+
+    /* ══ EXPERIENCE ══ */
+    .exp-sec{background:var(--smoke)}
+    .exp-item{padding:2.2rem;border:1px solid rgba(200,169,110,.07);height:100%;transition:border-color .4s,background .4s;position:relative;overflow:hidden}
+    .exp-item::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+    .exp-item:hover{border-color:rgba(200,169,110,.22);background:rgba(92,6,50,.07)}
+    .exp-item:hover::before{transform:scaleX(1)}
+    .exp-icon{font-size:1.7rem;color:var(--gold);margin-bottom:1.3rem;display:block;transition:transform .3s}
+    .exp-item:hover .exp-icon{transform:scale(1.15)}
+    .exp-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--cream);margin-bottom:.7rem}
+    .exp-desc{font-size:.77rem;color:rgba(245,239,230,.45);line-height:1.9;letter-spacing:.04em}
+
+    /* ══ NEWSLETTER ══ */
+    .nl-sec{background:linear-gradient(160deg,#0d000a,#1f0012,#0d000a);text-align:center}
+    .nl-diamond{width:56px;height:56px;border:1px solid var(--gold);transform:rotate(45deg);margin:0 auto 2.8rem;display:flex;align-items:center;justify-content:center;position:relative}
+    .nl-diamond::before{content:'✦';font-size:1.1rem;color:var(--gold);transform:rotate(-45deg);display:block}
+    .nl-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:.9rem}
+    .nl-h em{font-style:italic;color:var(--gold)}
+    .nl-p{font-size:.78rem;letter-spacing:.08em;color:rgba(245,239,230,.42);max-width:400px;margin:0 auto 2.5rem;line-height:1.85}
+    .nl-wrap{display:flex;max-width:460px;margin:0 auto;border:1px solid rgba(200,169,110,.28);background:rgba(255,255,255,.03)}
+    .nl-input{flex:1;background:none;border:none;outline:none;color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.98rem;font-style:italic;padding:.9rem 1.3rem}
+    .nl-input::placeholder{color:rgba(245,239,230,.28)}
+    .btn-nl{background:var(--maroon);color:var(--gold);border:none;font-family:'Jost';font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;padding:.9rem 1.5rem;cursor:pointer;transition:all .3s;white-space:nowrap}
+    .btn-nl:hover{background:var(--gold);color:var(--deep)}
+
+    /* ══ FOOTER ══ */
+    footer{background:rgba(6,0,4,.6);border-top:1px solid rgba(200,169,110,.13);padding:4rem 0 2rem}
+    .f-brand{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+    .f-tag{font-size:.62rem;letter-spacing:.34em;color:rgba(200,169,110,.45);text-transform:uppercase;margin-top:.3rem}
+    .f-head{font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem}
+    .f-link{display:block;color:rgba(245,239,230,.4);font-size:.78rem;text-decoration:none;padding:.28rem 0;transition:color .3s}
+    .f-link:hover{color:var(--gold-light)}
+    .soc{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(200,169,110,.22);color:rgba(200,169,110,.45);font-size:.85rem;text-decoration:none;transition:all .3s;margin-right:.4rem}
+    .soc:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,169,110,.07)}
+    .f-bottom{border-top:1px solid rgba(200,169,110,.09);margin-top:2.8rem;padding-top:1.3rem;font-size:.62rem;letter-spacing:.09em;color:rgba(245,239,230,.22)}
+
+    /* ══ SCROLL REVEAL ══ */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+    .reveal.on{opacity:1;transform:translateY(0)}
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:768px){
+      section{padding:5rem 0}
+      .booking-panel{padding:1.5rem}
+      .cabin-card{height:420px}
+      .orb{display:none}
+      .modal-facts{gap:.8rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="dot" id="dot"></div>
+<div class="ring" id="ring"></div>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<nav class="navbar-royal navbar navbar-expand-lg">
+  <div class="container">
+    <a class="brand" href="#">✦ Zainab Airways</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" style="color:var(--gold)">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cabins">Cabins</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#newsletter">Privilege Club</a></li>
+        <li class="nav-item"><a class="nav-link" href="#footer">About</a></li>
+      </ul>
+      <a href="#" class="btn-book nav-link">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb"></div>
+  <div class="container position-relative" style="padding-top:80px">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="eyebrow">World's Most Elegant Boutique Airline</div>
+        <h1 class="hero-h">The World<br/>is Your <em>Canvas</em></h1>
+        <div class="rule"></div>
+        <p class="hero-p">From the golden sands of Dubai to the gilded boulevards of Paris — Zainab Airways elevates every journey into a masterpiece of luxury and timeless grace.</p>
+
+        <!-- BOOKING PANEL -->
+        <div class="booking-panel">
+          <div class="trip-tabs">
+            <button class="ttab on" onclick="setTab(this)">Return</button>
+            <button class="ttab" onclick="setTab(this)">One Way</button>
+            <button class="ttab" onclick="setTab(this)">Multi-City</button>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <label class="flabel"><i class="bi bi-geo-alt me-1"></i>From</label>
+              <input id="from" type="text" class="finput" placeholder="Dubai, UAE"/>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="flabel"><i class="bi bi-geo me-1"></i>To</label>
+              <input id="to" type="text" class="finput" placeholder="Paris, France"/>
+            </div>
+            <div class="col-md-6 col-lg-2">
+              <label class="flabel"><i class="bi bi-calendar3 me-1"></i>Depart</label>
+              <input id="dep" type="date" class="finput"/>
+            </div>
+            <div class="col-md-6 col-lg-2">
+              <label class="flabel"><i class="bi bi-calendar3-range me-1"></i>Return</label>
+              <input id="ret" type="date" class="finput"/>
+            </div>
+            <div class="col-lg-2">
+              <label class="flabel"><i class="bi bi-person me-1"></i>Passengers</label>
+              <input id="pax" type="number" class="finput" placeholder="1" min="1" max="9"/>
+            </div>
+          </div>
+          <div class="row g-3 mt-1 align-items-end">
+            <div class="col-md-4">
+              <label class="flabel"><i class="bi bi-diamond me-1"></i>Class</label>
+              <select id="cls" class="finput" style="appearance:none;cursor:pointer">
+                <option>First Class</option>
+                <option>Business Class</option>
+                <option>Premium Economy</option>
+                <option>Economy</option>
+              </select>
+            </div>
+            <div class="col-md-8">
+              <button class="btn-search" onclick="searchFlights()">
+                <span><i class="bi bi-search me-2"></i>Search Flights</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SEARCH RESULTS -->
+          <div id="results">
+            <div class="res-hdr">
+              <div class="res-title" id="res-title">Available Flights</div>
+              <div class="res-count" id="res-count">4 FLIGHTS FOUND</div>
+            </div>
+            <div id="flights-list"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ MARQUEE ════════════ -->
+<div class="mq">
+  <div class="mq-track">
+    <div class="mq-item">World's Best Boutique Airline 2024</div>
+    <div class="mq-item">Best First Class — Global Aviation Awards</div>
+    <div class="mq-item">5-Star Safety Rated Fleet</div>
+    <div class="mq-item">Best Business Class Seat — Skytrax</div>
+    <div class="mq-item">World's Best Airline Catering</div>
+    <div class="mq-item">Best Airline South Asia 2024</div>
+    <div class="mq-item">World's Best Boutique Airline 2024</div>
+    <div class="mq-item">Best First Class — Global Aviation Awards</div>
+    <div class="mq-item">5-Star Safety Rated Fleet</div>
+    <div class="mq-item">Best Business Class Seat — Skytrax</div>
+    <div class="mq-item">World's Best Airline Catering</div>
+    <div class="mq-item">Best Airline South Asia 2024</div>
+  </div>
+</div>
+
+<!-- ════════════ DESTINATIONS ════════════ -->
+<section class="dest-bg" id="destinations">
+  <div class="container">
+    <div class="row mb-5 align-items-end reveal">
+      <div class="col-lg-6">
+        <div class="sec-eye">Curated Journeys</div>
+        <h2 class="sec-h">Explore the <em>World's</em><br/>Finest Destinations</h2>
+        <div class="g-rule"></div>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <p style="font-size:.78rem;color:rgba(245,239,230,.42);letter-spacing:.07em;line-height:1.9;max-width:310px;margin-left:auto">
+          Over 120 destinations across six continents.<br/>
+          Click any card to explore flights &amp; book instantly.
+        </p>
+        <p style="font-size:.62rem;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-top:.8rem">
+          ← Scroll to explore →
+        </p>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL SCROLL ROW -->
+    <div class="scroll-wrap reveal" id="destScroll">
+      <div class="dest-track" id="destTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ DESTINATION MODAL ════════════ -->
+<div class="modal-overlay" id="destModal" onclick="closeModal(event)">
+  <div class="dest-modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalBtn()"><i class="bi bi-x-lg"></i></button>
+    <div class="modal-hero">
+      <img id="modal-img" src="" alt=""/>
+      <div class="modal-hero-overlay"></div>
+      <div class="modal-hero-text">
+        <div class="modal-city" id="modal-city"></div>
+        <div class="modal-country" id="modal-country"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-facts" id="modal-facts"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-sub">Available Flights</div>
+      <div id="modal-flights"></div>
+      <button class="btn-book-now" onclick="closeModalBtn()">
+        <i class="bi bi-airplane me-2"></i>Book This Destination
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ STATS ════════════ -->
+<div class="stats-sec">
+  <div class="container-fluid">
+    <div class="row g-0">
+      <div class="col-6 col-md-3 stat-item reveal">
+        <span class="stat-num" data-target="120" data-suf="+">0</span>
+        <div class="stat-lbl">Global Destinations</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item reveal" style="transition-delay:.12s">
+        <span class="stat-num" data-target="85" data-suf="+">0</span>
+        <div class="stat-lbl">Fleet Aircraft</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item reveal" style="transition-delay:.24s">
+        <span class="stat-num" data-target="20" data-suf="K+">0</span>
+        <div class="stat-lbl">Team Members</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item reveal" style="transition-delay:.36s">
+        <span class="stat-num" data-target="5" data-suf="★">0</span>
+        <div class="stat-lbl">Safety Star Rating</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CABINS ════════════ -->
+<section class="cabins-sec" id="cabins">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-eye justify-content-center">Aboard the Aircraft</div>
+      <h2 class="sec-h">Cabins of<br/><em>Unmatched Refinement</em></h2>
+      <div class="g-rule mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="cabin-card">
+          <img src="https://images.unsplash.com/photo-1540339832862-474599807836?w=600&q=80" alt="First Class"/>
+          <div class="cabin-tint"></div>
+          <div class="cabin-geo"></div>
+          <div class="cabin-content">
+            <div class="cabin-lbl">◆ Tier One</div>
+            <div class="cabin-title">First<br/>Class</div>
+            <ul class="cabin-ul">
+              <li>Private suite with closing door</li>
+              <li>Zero-gravity flat bed</li>
+              <li>Champagne &amp; à la carte dining</li>
+              <li>Bvlgari amenity collection</li>
+            </ul>
+            <a href="#" class="btn-cabin">Discover More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.14s">
+        <div class="cabin-card">
+          <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=600&q=80" alt="Business"/>
+          <div class="cabin-tint"></div>
+          <div class="cabin-geo"></div>
+          <div class="cabin-content">
+            <div class="cabin-lbl">◆ Signature</div>
+            <div class="cabin-title">Zainab<br/>Suite</div>
+            <ul class="cabin-ul">
+              <li>Double bed for couples</li>
+              <li>Sliding privacy doors</li>
+              <li>Mood lighting &amp; 4K screens</li>
+              <li>Gourmet chef menus</li>
+            </ul>
+            <a href="#" class="btn-cabin">Discover More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.28s">
+        <div class="cabin-card">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="Economy"/>
+          <div class="cabin-tint"></div>
+          <div class="cabin-geo"></div>
+          <div class="cabin-content">
+            <div class="cabin-lbl">◆ Essential</div>
+            <div class="cabin-title">Economy<br/>Class</div>
+            <ul class="cabin-ul">
+              <li>Generous 32" seat pitch</li>
+              <li>Award-winning cuisine</li>
+              <li>4K entertainment system</li>
+              <li>Complimentary amenity kit</li>
+            </ul>
+            <a href="#" class="btn-cabin">Discover More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ EXPERIENCE ════════════ -->
+<section class="exp-sec" id="experience">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-eye justify-content-center">The Zainab Difference</div>
+      <h2 class="sec-h">An <em>Experience</em><br/>Beyond Ordinary</h2>
+      <div class="g-rule mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="exp-item h-100">
+          <i class="bi bi-gem exp-icon"></i>
+          <div class="exp-title">Diamond Dining</div>
+          <p class="exp-desc">Michelin-standard menus curated by our Executive Chef, with regional specialties and fine wines at every altitude.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.1s">
+        <div class="exp-item h-100">
+          <i class="bi bi-wifi exp-icon"></i>
+          <div class="exp-title">Always Connected</div>
+          <p class="exp-desc">High-speed Wi-Fi across the entire fleet, keeping you seamlessly connected whether for business or leisure.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.2s">
+        <div class="exp-item h-100">
+          <i class="bi bi-headphones exp-icon"></i>
+          <div class="exp-title">Zainab One IFE</div>
+          <p class="exp-desc">Over 4,000 entertainment options — blockbusters, live sport, and curated playlists on ultra 4K screens.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.3s">
+        <div class="exp-item h-100">
+          <i class="bi bi-award exp-icon"></i>
+          <div class="exp-title">Pearl Club</div>
+          <p class="exp-desc">Our loyalty programme rewards every mile with exclusive privileges, lounge access, and complimentary upgrades.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.1s">
+        <div class="exp-item h-100">
+          <i class="bi bi-building-check exp-icon"></i>
+          <div class="exp-title">Royal Lounge</div>
+          <p class="exp-desc">Our flagship lounge at the hub offers spa treatments, à la carte dining, and a curated art gallery.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.2s">
+        <div class="exp-item h-100">
+          <i class="bi bi-shield-check exp-icon"></i>
+          <div class="exp-title">Safety First</div>
+          <p class="exp-desc">A young, modern fleet certified to the highest global safety standards — your security is never a compromise.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.3s">
+        <div class="exp-item h-100">
+          <i class="bi bi-bag-heart exp-icon"></i>
+          <div class="exp-title">Generous Baggage</div>
+          <p class="exp-desc">Industry-leading allowances so you can bring everything you need — without extra fees or hidden charges.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.4s">
+        <div class="exp-item h-100">
+          <i class="bi bi-globe-americas exp-icon"></i>
+          <div class="exp-title">Global Network</div>
+          <p class="exp-desc">120+ destinations, alliance partnerships, and the world's most efficient hub connecting East and West.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ NEWSLETTER ════════════ -->
+<section class="nl-sec" id="newsletter">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 reveal">
+        <div class="nl-diamond"></div>
+        <h2 class="nl-h">Begin Your<br/><em>Next Chapter</em></h2>
+        <p class="nl-p">Subscribe for exclusive fare offers, early access to new routes, and travel inspiration delivered in true Zainab style.</p>
+        <div class="nl-wrap">
+          <input type="email" class="nl-input" placeholder="Your email address…"/>
+          <button class="btn-nl">Subscribe</button>
+        </div>
+        <p style="font-size:.58rem;letter-spacing:.14em;color:rgba(245,239,230,.18);margin-top:1.3rem;text-transform:uppercase">By subscribing you agree to our Privacy Policy. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="f-brand">✦ Zainab Airways</div>
+        <div class="f-tag">Journey Beyond</div>
+        <p style="font-size:.75rem;color:rgba(245,239,230,.32);margin-top:1.3rem;line-height:1.85;letter-spacing:.04em">Established with a vision of redefining luxury air travel, Zainab Airways connects the world through extraordinary service and timeless elegance.</p>
+        <div class="mt-3">
+          <a href="#" class="soc"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="soc"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="soc"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="soc"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="f-head">Plan</div>
+        <a href="#" class="f-link">Book a Flight</a>
+        <a href="#" class="f-link">Manage Booking</a>
+        <a href="#" class="f-link">Online Check-in</a>
+        <a href="#" class="f-link">Flight Status</a>
+        <a href="#" class="f-link">Timetable</a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="f-head">Explore</div>
+        <a href="#" class="f-link">Destinations</a>
+        <a href="#" class="f-link">Cabins &amp; Classes</a>
+        <a href="#" class="f-link">Pearl Club</a>
+        <a href="#" class="f-link">City Stopover</a>
+        <a href="#" class="f-link">Holiday Packages</a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="f-head">Company</div>
+        <a href="#" class="f-link">About Us</a>
+        <a href="#" class="f-link">Careers</a>
+        <a href="#" class="f-link">Newsroom</a>
+        <a href="#" class="f-link">Sustainability</a>
+        <a href="#" class="f-link">Contact Us</a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="f-head">Support</div>
+        <a href="#" class="f-link">Help Centre</a>
+        <a href="#" class="f-link">Baggage Info</a>
+        <a href="#" class="f-link">Special Assist</a>
+        <a href="#" class="f-link">Refunds</a>
+        <a href="#" class="f-link">Feedback</a>
+      </div>
+    </div>
+    <div class="f-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span>© 2024 Zainab Airways. All Rights Reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#" style="color:rgba(245,239,230,.2);font-size:.62rem;text-decoration:none;letter-spacing:.1em">Privacy Policy</a>
+        <a href="#" style="color:rgba(245,239,230,.2);font-size:.62rem;text-decoration:none;letter-spacing:.1em">Terms of Use</a>
+        <a href="#" style="color:rgba(245,239,230,.2);font-size:.62rem;text-decoration:none;letter-spacing:.1em">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ══════════════════════════════════════════
+   DESTINATION DATA — real Unsplash photos
+══════════════════════════════════════════ */
+const destinations = [
+  {
+    city:"Dubai", country:"UAE · Middle East",
+    price:"$180", fullPrice:"$180",
+    img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=85",
+    desc:"Dubai dazzles with its iconic skyline, golden desert dunes, and world-class shopping. Home to the Burj Khalifa and Palm Jumeirah, this city seamlessly blends ancient Arabian heritage with ultra-modern luxury.",
+    facts:[{val:"7h",lbl:"Flight Time"},{val:"32°C",lbl:"Avg Temp"},{val:"GMT+4",lbl:"Time Zone"},{val:"AED",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"09:15",arr:"16:20",dur:"7h 05m",price:"$180",stops:"Non-stop"},
+      {cls:"Business",dep:"14:30",arr:"21:45",dur:"7h 15m",price:"$640",stops:"Non-stop"},
+      {cls:"First Class",dep:"22:00",arr:"05:10",dur:"7h 10m",price:"$2,100",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"Paris", country:"France · Europe",
+    price:"$890",
+    img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=85",
+    desc:"Paris, the City of Light, enchants with the Eiffel Tower's silhouette, world-class cuisine, fashion houses on the Champs-Élysées, and the Louvre's timeless masterpieces. Romance and culture in every cobblestone.",
+    facts:[{val:"8h",lbl:"Flight Time"},{val:"18°C",lbl:"Avg Temp"},{val:"GMT+1",lbl:"Time Zone"},{val:"EUR",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"07:00",arr:"15:10",dur:"8h 10m",price:"$890",stops:"Non-stop"},
+      {cls:"Business",dep:"12:45",arr:"20:55",dur:"8h 10m",price:"$2,800",stops:"Non-stop"},
+      {cls:"First Class",dep:"20:00",arr:"04:15",dur:"8h 15m",price:"$6,500",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"Tokyo", country:"Japan · Asia-Pacific",
+    price:"$1,050",
+    img:"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&q=85",
+    desc:"Tokyo is an electric fusion of hyper-modern technology and ancient Shinto traditions. From the neon lights of Shibuya to the serene temples of Asakusa and the cherry blossoms of Shinjuku Gyoen — a world unto itself.",
+    facts:[{val:"11h",lbl:"Flight Time"},{val:"22°C",lbl:"Avg Temp"},{val:"GMT+9",lbl:"Time Zone"},{val:"JPY",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"10:20",arr:"21:30",dur:"11h 10m",price:"$1,050",stops:"Non-stop"},
+      {cls:"Business",dep:"15:00",arr:"02:15",dur:"11h 15m",price:"$3,400",stops:"Non-stop"},
+      {cls:"First Class",dep:"23:45",arr:"11:00",dur:"11h 15m",price:"$7,800",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"New York", country:"USA · Americas",
+    price:"$1,200",
+    img:"https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&q=85",
+    desc:"New York City — the city that never sleeps. From the soaring Empire State Building to the cultural hubs of MoMA and Broadway, from Central Park's tranquility to the Brooklyn Bridge's grandeur — every block is a story.",
+    facts:[{val:"14h",lbl:"Flight Time"},{val:"17°C",lbl:"Avg Temp"},{val:"GMT-5",lbl:"Time Zone"},{val:"USD",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"08:00",arr:"14:00",dur:"14h 00m",price:"$1,200",stops:"1 Stop"},
+      {cls:"Business",dep:"19:30",arr:"05:30",dur:"14h 00m",price:"$4,200",stops:"Non-stop"},
+      {cls:"First Class",dep:"22:30",arr:"08:30",dur:"14h 00m",price:"$9,500",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"London", country:"UK · Europe",
+    price:"$850",
+    img:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=85",
+    desc:"London is a city of royal grandeur and cool creativity. From Buckingham Palace and the Tower of London to the Tate Modern and the lively markets of Borough and Camden — tradition and reinvention in perfect balance.",
+    facts:[{val:"7.5h",lbl:"Flight Time"},{val:"14°C",lbl:"Avg Temp"},{val:"GMT+0",lbl:"Time Zone"},{val:"GBP",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"06:30",arr:"14:00",dur:"7h 30m",price:"$850",stops:"Non-stop"},
+      {cls:"Business",dep:"13:00",arr:"20:30",dur:"7h 30m",price:"$2,600",stops:"Non-stop"},
+      {cls:"First Class",dep:"21:15",arr:"04:45",dur:"7h 30m",price:"$5,900",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"Sydney", country:"Australia · Pacific",
+    price:"$1,380",
+    img:"https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=1200&q=85",
+    desc:"Sydney stuns with its iconic Opera House, the steel arch of Harbour Bridge, and the golden stretches of Bondi Beach. Australia's sparkling harbour city blends outdoor adventure with sophisticated cosmopolitan living.",
+    facts:[{val:"13h",lbl:"Flight Time"},{val:"23°C",lbl:"Avg Temp"},{val:"GMT+11",lbl:"Time Zone"},{val:"AUD",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"09:00",arr:"22:00",dur:"13h 00m",price:"$1,380",stops:"1 Stop"},
+      {cls:"Business",dep:"17:30",arr:"06:30",dur:"13h 00m",price:"$4,800",stops:"Non-stop"},
+      {cls:"First Class",dep:"23:00",arr:"12:00",dur:"13h 00m",price:"$10,200",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"Rome", country:"Italy · Europe",
+    price:"$780",
+    img:"https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=1200&q=85",
+    desc:"Rome, the Eternal City, is an open-air museum where the Colosseum, Vatican, Trevi Fountain and Pantheon stand side by side with trattorias serving the finest pasta and espresso in the world.",
+    facts:[{val:"6.5h",lbl:"Flight Time"},{val:"20°C",lbl:"Avg Temp"},{val:"GMT+1",lbl:"Time Zone"},{val:"EUR",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"08:00",arr:"14:30",dur:"6h 30m",price:"$780",stops:"Non-stop"},
+      {cls:"Business",dep:"14:00",arr:"20:30",dur:"6h 30m",price:"$2,400",stops:"Non-stop"},
+      {cls:"First Class",dep:"21:00",arr:"03:30",dur:"6h 30m",price:"$5,400",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"Istanbul", country:"Turkey · Europe-Asia",
+    price:"$420",
+    img:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1200&q=85",
+    desc:"Istanbul straddles two continents with hypnotic grace. The Blue Mosque, Hagia Sophia, and the Grand Bazaar offer an intoxicating blend of East and West, while the Bosphorus strait shimmers between Europe and Asia.",
+    facts:[{val:"4h",lbl:"Flight Time"},{val:"19°C",lbl:"Avg Temp"},{val:"GMT+3",lbl:"Time Zone"},{val:"TRY",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"10:00",arr:"14:00",dur:"4h 00m",price:"$420",stops:"Non-stop"},
+      {cls:"Business",dep:"16:30",arr:"20:30",dur:"4h 00m",price:"$1,400",stops:"Non-stop"},
+      {cls:"First Class",dep:"22:00",arr:"02:00",dur:"4h 00m",price:"$3,200",stops:"Non-stop"},
+    ]
+  },
+  {
+    city:"Maldives", country:"South Asia · Island",
+    price:"$660",
+    img:"https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80",
+    modalImg:"https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1200&q=85",
+    desc:"The Maldives is paradise distilled — overwater bungalows above crystalline turquoise lagoons, vibrant coral reefs, and sunsets that paint the sky in shades of gold and rose. A destination that exceeds every expectation.",
+    facts:[{val:"4.5h",lbl:"Flight Time"},{val:"30°C",lbl:"Avg Temp"},{val:"GMT+5",lbl:"Time Zone"},{val:"MVR",lbl:"Currency"}],
+    flights:[
+      {cls:"Economy",dep:"07:30",arr:"12:00",dur:"4h 30m",price:"$660",stops:"Non-stop"},
+      {cls:"Business",dep:"13:00",arr:"17:30",dur:"4h 30m",price:"$2,100",stops:"Non-stop"},
+      {cls:"First Class",dep:"20:00",arr:"00:30",dur:"4h 30m",price:"$4,800",stops:"Non-stop"},
+    ]
+  },
+];
+
+/* ══════════════════════════════════════════
+   BUILD DESTINATION CARDS
+══════════════════════════════════════════ */
+const track = document.getElementById('destTrack');
+destinations.forEach((d,i) => {
+  const card = document.createElement('div');
+  card.className = 'dcard';
+  card.innerHTML = `
+    <img src="${d.img}" alt="${d.city}" loading="lazy"/>
+    <div class="dcard-overlay"></div>
+    <div class="dcard-pill">✦ Explore</div>
+    <div class="dcard-info">
+      <div class="dcard-city">${d.city}</div>
+      <div class="dcard-country">${d.country}</div>
+      <div class="dcard-price"><span>FROM </span>${d.price}</div>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(i));
+  track.appendChild(card);
+});
+
+/* drag-to-scroll */
+const sw = document.getElementById('destScroll');
+let isDown=false,startX,scrollLeft;
+sw.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-sw.offsetLeft;scrollLeft=sw.scrollLeft});
+sw.addEventListener('mouseleave',()=>isDown=false);
+sw.addEventListener('mouseup',()=>isDown=false);
+sw.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-sw.offsetLeft;sw.scrollLeft=scrollLeft-(x-startX)*1.5});
+
+/* ══════════════════════════════════════════
+   MODAL OPEN / CLOSE
+══════════════════════════════════════════ */
+function openModal(i) {
+  const d = destinations[i];
+  document.getElementById('modal-img').src = d.modalImg;
+  document.getElementById('modal-img').alt = d.city;
+  document.getElementById('modal-city').textContent = d.city;
+  document.getElementById('modal-country').textContent = d.country;
+  document.getElementById('modal-desc').textContent = d.desc;
+
+  // Facts row
+  document.getElementById('modal-facts').innerHTML = d.facts.map(f=>`
+    <div class="fact">
+      <div class="fact-val">${f.val}</div>
+      <div class="fact-lbl">${f.lbl}</div>
+    </div>`).join('');
+
+  // Flight options
+  document.getElementById('modal-flights').innerHTML = d.flights.map(f=>`
+    <div class="fopt">
+      <div>
+        <div class="fopt-label">${f.cls}</div>
+        <div class="fopt-detail">${f.dep} → ${f.arr} &nbsp;·&nbsp; ${f.dur} &nbsp;·&nbsp; ${f.stops}</div>
+      </div>
+      <div>
+        <div class="fopt-price"><small>from</small>${f.price}</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('destModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModalBtn() {
+  document.getElementById('destModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModal(e) {
+  if(e.target===document.getElementById('destModal')) closeModalBtn();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn()});
+
+/* ══════════════════════════════════════════
+   SEARCH FLIGHTS
+══════════════════════════════════════════ */
+function searchFlights() {
+  const from = document.getElementById('from').value || 'Dubai';
+  const to   = document.getElementById('to').value   || 'Paris';
+  const cls  = document.getElementById('cls').value;
+  const pax  = document.getElementById('pax').value || 1;
+
+  // find matching destination or use random flights
+  const match = destinations.find(d=>d.city.toLowerCase()===to.toLowerCase());
+
+  const airlines = ['ZA 101','ZA 205','ZA 318','ZA 422'];
+  const flights = match ? match.flights : [
+    {cls:'Economy',dep:'08:00',arr:'14:30',dur:'6h 30m',price:'$620',stops:'Non-stop'},
+    {cls:'Business',dep:'13:45',arr:'20:15',dur:'6h 30m',price:'$1,950',stops:'Non-stop'},
+    {cls:'First Class',dep:'21:00',arr:'03:30',dur:'6h 30m',price:'$4,800',stops:'Non-stop'},
+    {cls:'Economy',dep:'11:30',arr:'19:00',dur:'7h 30m',price:'$540',stops:'1 Stop'},
+  ];
+
+  const badges = ['b-best','b-cheap','b-fast',''];
+  const badgeLabels = ['Best Value','Lowest Price','Fastest',''];
+
+  document.getElementById('res-title').textContent = `${from} → ${to}`;
+  document.getElementById('res-count').textContent = `${flights.length} FLIGHTS FOUND`;
+
+  document.getElementById('flights-list').innerHTML = flights.map((f,i)=>`
+    <div class="fcard">
+      <div class="row align-items-center g-3">
+        <div class="col-7 col-md-8">
+          <div class="f-airline">✦ Zainab Airways &nbsp;·&nbsp; ${airlines[i]}</div>
+          <div class="f-route">
+            <span>${f.dep}</span>
+            <span class="f-arrow"><i class="bi bi-airplane"></i></span>
+            <span>${f.arr}</span>
+            ${badgeLabels[i]?`<span class="fbadge ${badges[i]}">${badgeLabels[i]}</span>`:''}
+          </div>
+          <div class="f-detail">${f.dur} &nbsp;·&nbsp; ${f.stops} &nbsp;·&nbsp; ${f.cls} &nbsp;·&nbsp; ${pax} Passenger${pax>1?'s':''}</div>
+        </div>
+        <div class="col-5 col-md-4 text-end">
+          <div class="f-price"><small>per person</small>${f.price}</div>
+          <button class="btn-pick mt-2" onclick="alert('✦ Booking confirmed for ${f.cls}\\n${from} → ${to}\\n${f.dep} – ${f.arr}\\nTotal: ${f.price}\\n\\nThank you for choosing Zainab Airways!')">
+            Select
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const results = document.getElementById('results');
+  results.classList.add('show');
+  setTimeout(()=>results.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+
+/* ══════════════════════════════════════════
+   TAB SWITCHER
+══════════════════════════════════════════ */
+function setTab(el){
+  document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════════ */
+const dot=document.getElementById('dot');
+const ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.09;ry+=(my-ry)*.09;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.dcard,.cabin-card,.exp-item,.fcard,.fopt').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(200,169,110,.85)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='rgba(200,169,110,.55)'});
+});
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ══════════════════════════════════════════
+   NAVBAR ON SCROLL
+══════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('.navbar-royal');
+  nav.style.background=window.scrollY>60?'rgba(6,0,4,.98)':'rgba(18,0,12,.93)';
+});
+
+/* ══════════════════════════════════════════
+   ANIMATED STAT COUNTERS
+══════════════════════════════════════════ */
+const statsIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    document.querySelectorAll('.stat-num').forEach(el=>{
+      const target=+el.dataset.target, suf=el.dataset.suf||'';
+      let count=0; const step=target/55;
+      const t=setInterval(()=>{
+        count+=step;
+        if(count>=target){count=target;clearInterval(t)}
+        el.innerHTML=Math.floor(count)+'<span class="stat-suf">'+suf+'</span>';
+      },25);
+    });
+    statsIO.disconnect();
+  });
+},{threshold:.3});
+const statSec=document.querySelector('.stats-sec');
+if(statSec)statsIO.observe(statSec);
+</script>
+</body>
+</html>
